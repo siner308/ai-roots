@@ -130,6 +130,14 @@ Currently installed:
 
 Answer yes and it runs `git pull --ff-only` then `install.sh`. Nothing is pulled or executed without that confirmation, and a dirty/diverged clone is left alone. Opt out with `AI_ROOTS_AUTO_UPDATE=0`; tune the cadence with `AI_ROOTS_UPDATE_INTERVAL` (seconds).
 
+### Uninstalling
+
+```bash
+./uninstall.sh
+```
+
+It removes the rules, skill, agent, and hook links, the hook entries in `~/.claude/settings.json`, the Codex `AGENTS.md` block and skill links, the shell update-check block, and `~/.claude/.ai-roots`. Each file it edits is backed up first as `<file>.bak.<timestamp>`. It recognizes links installed from any clone of this repo and leaves your own links alone. The HUD status line is installed separately and stays. Restart Claude Code afterwards so the loaded rules and hooks drop out.
+
 ## Inspiration
 
 - [AI Frontier EP82](https://aifrontier.kr/ko/episodes/ep82) — A-Z Token Priming, Domain Token Injection, Skill Composition

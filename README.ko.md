@@ -127,6 +127,14 @@ README와 HUD 스크립트는 심링크되지 않으므로 상시 rules로 로�
 
 yes면 `git pull --ff-only` 후 `install.sh`를 실행합니다. 이 확인 없이는 pull도 실행도 없고, dirty/diverged 클론은 건드리지 않습니다. 끄기: `AI_ROOTS_AUTO_UPDATE=0`, 주기 조정: `AI_ROOTS_UPDATE_INTERVAL`(초).
 
+### 제거
+
+```bash
+./uninstall.sh
+```
+
+rules, skill, agent, hook 링크와 `~/.claude/settings.json`의 hook 항목, Codex `AGENTS.md` 블록과 skill 링크, 셸 업데이트 확인 블록, `~/.claude/.ai-roots`를 지웁니다. 고치는 파일은 먼저 `<파일>.bak.<시각>`으로 백업합니다. 이 레포의 어느 clone에서 설치한 링크든 알아보고, 직접 만든 링크는 건드리지 않습니다. HUD 상태줄은 따로 설치하는 것이라 남습니다. 끝나면 Claude Code를 재시작해야 이미 올라간 rules와 hook이 빠집니다.
+
 ## 영감
 
 - [AI Frontier EP82](https://aifrontier.kr/ko/episodes/ep82) — A-Z 토큰 프라이밍, Domain Token Injection, Skill Composition
